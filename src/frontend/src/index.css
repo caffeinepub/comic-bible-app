@@ -1,0 +1,374 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* Comic book color palette mapped to OKLCH */
+    /* Background: warm cream #F3E7C8 */
+    --background: 0.93 0.034 85;
+    /* Foreground: near-black #111111 */
+    --foreground: 0.15 0 0;
+    /* Card: white */
+    --card: 1 0 0;
+    --card-foreground: 0.15 0 0;
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0 0;
+    /* Primary: golden yellow #F2C230 */
+    --primary: 0.82 0.16 85;
+    --primary-foreground: 0.15 0 0;
+    /* Secondary: blue #3A74B8 */
+    --secondary: 0.52 0.12 250;
+    --secondary-foreground: 1 0 0;
+    /* Muted */
+    --muted: 0.92 0.02 85;
+    --muted-foreground: 0.5 0.02 50;
+    /* Accent: comic red #D33A2F */
+    --accent: 0.52 0.2 27;
+    --accent-foreground: 1 0 0;
+    /* Destructive */
+    --destructive: 0.52 0.2 27;
+    --destructive-foreground: 1 0 0;
+    /* Border: near-black */
+    --border: 0.15 0 0;
+    --input: 0.85 0.02 85;
+    --ring: 0.82 0.16 85;
+
+    /* Chart colors */
+    --chart-1: 0.82 0.16 85;
+    --chart-2: 0.52 0.12 250;
+    --chart-3: 0.52 0.2 27;
+    --chart-4: 0.7 0.15 55;
+    --chart-5: 0.55 0.15 290;
+
+    /* Sidebar: near-black charcoal */
+    --sidebar: 0.13 0.01 270;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.82 0.16 85;
+    --sidebar-primary-foreground: 0.15 0 0;
+    --sidebar-accent: 0.2 0.02 270;
+    --sidebar-accent-foreground: 0.95 0 0;
+    --sidebar-border: 0.25 0.02 270;
+    --sidebar-ring: 0.82 0.16 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Comic Neue", cursive;
+  }
+}
+
+@layer utilities {
+  /* Comic CSS variables */
+  :root {
+    --comic-black: #111111;
+    --comic-yellow: #f2c230;
+    --comic-red: #d33a2f;
+    --comic-orange: #f07a2a;
+    --comic-blue: #3a74b8;
+    --ot-gold: #e0a22a;
+    --ot-btn: #b57a1f;
+    --nt-blue: #4e8ec7;
+    --nt-btn: #4b5fa5;
+    --cream: #f3e7c8;
+    --sidebar-bg: #0e0e10;
+    --panel-shadow: 5px 5px 0 #111111;
+  }
+
+  /* Halftone dot pattern */
+  .halftone {
+    background-image: radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0.12) 1px,
+      transparent 1px
+    );
+    background-size: 12px 12px;
+  }
+
+  /* Halftone light (for cream bg) */
+  .halftone-light {
+    background-image: radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0.08) 1px,
+      transparent 1px
+    );
+    background-size: 10px 10px;
+  }
+
+  /* Comic panel styles */
+  .comic-panel {
+    border: 4px solid var(--comic-black);
+    box-shadow: var(--panel-shadow);
+    position: relative;
+    overflow: hidden;
+    background-color: white;
+  }
+
+  .comic-panel-ot {
+    background: linear-gradient(135deg, #fff9ee 0%, #fff3d4 100%);
+  }
+
+  .comic-panel-nt {
+    background: linear-gradient(135deg, #eef4ff 0%, #deeeff 100%);
+  }
+
+  /* Bookmarkable panel — show bookmark btn on hover */
+  .panel-bookmarkable .bookmark-btn {
+    opacity: 0;
+  }
+  .panel-bookmarkable:hover .bookmark-btn {
+    opacity: 1 !important;
+  }
+  /* Always show when already bookmarked */
+  .panel-bookmarkable .bookmark-btn[data-bookmarked="true"] {
+    opacity: 1 !important;
+  }
+
+  /* Speech bubble */
+  .speech-bubble {
+    position: relative;
+    background: white;
+    border: 3px solid var(--comic-black);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+
+  .speech-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -16px;
+    left: 24px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 16px solid var(--comic-black);
+  }
+
+  .speech-bubble::before {
+    content: "";
+    position: absolute;
+    bottom: -11px;
+    left: 26px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 12px solid white;
+    z-index: 1;
+  }
+
+  /* Caption box */
+  .caption-box {
+    background: #fff;
+    border: 3px solid var(--comic-black);
+    padding: 8px 12px;
+    font-family: "Bangers", cursive;
+    letter-spacing: 0.03em;
+  }
+
+  /* Comic heading text */
+  .comic-heading {
+    font-family: "Bangers", cursive;
+    letter-spacing: 0.05em;
+    text-shadow: 2px 2px 0 #111, -1px -1px 0 #111, 1px -1px 0 #111, -1px 1px 0
+      #111;
+  }
+
+  .comic-heading-white {
+    font-family: "Bangers", cursive;
+    letter-spacing: 0.05em;
+    color: white;
+    text-shadow: 3px 3px 0 #111, -2px -2px 0 #111, 2px -2px 0 #111, -2px 2px 0
+      #111, 0px 2px 0 #111, 2px 0px 0 #111;
+  }
+
+  /* Verse reference tag */
+  .verse-ref {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: var(--comic-yellow);
+    border: 2px solid var(--comic-black);
+    padding: 1px 6px;
+    font-family: "Bangers", cursive;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    color: var(--comic-black);
+  }
+
+  /* Speed lines burst effect */
+  .speed-lines {
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.15) 2deg,
+      transparent 4deg,
+      transparent 10deg,
+      rgba(255, 255, 255, 0.1) 12deg,
+      transparent 14deg,
+      transparent 20deg,
+      rgba(255, 255, 255, 0.12) 22deg,
+      transparent 24deg
+    );
+  }
+
+  /* Book chip */
+  .book-chip {
+    border: 2px solid var(--comic-black);
+    font-family: "Bangers", cursive;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    box-shadow: 2px 2px 0 #111;
+    font-size: 0.75rem;
+    padding: 4px 6px;
+    text-align: center;
+  }
+
+  .book-chip:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #111;
+  }
+
+  .book-chip:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #111;
+  }
+
+  /* Chapter button */
+  .chapter-btn {
+    border: 2px solid var(--comic-black);
+    font-family: "Bangers", cursive;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    box-shadow: 2px 2px 0 #111;
+    min-width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+  }
+
+  .chapter-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #111;
+  }
+
+  .chapter-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #111;
+  }
+
+  /* CTA button (yellow) */
+  .cta-button {
+    background: var(--comic-yellow);
+    color: var(--comic-black);
+    border: 3px solid var(--comic-black);
+    box-shadow: 3px 3px 0 var(--comic-black);
+    font-family: "Bangers", cursive;
+    letter-spacing: 0.08em;
+    font-size: 1rem;
+    padding: 6px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    text-transform: uppercase;
+  }
+
+  .cta-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--comic-black);
+  }
+
+  .cta-button:active {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--comic-black);
+  }
+
+  /* Share button (blue) */
+  .share-button {
+    background: #3a74b8;
+    color: white;
+    border: 3px solid var(--comic-black);
+    box-shadow: 3px 3px 0 var(--comic-black);
+    font-family: "Bangers", cursive;
+    letter-spacing: 0.08em;
+    font-size: 1rem;
+    padding: 6px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    text-transform: uppercase;
+  }
+
+  .share-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--comic-black);
+  }
+
+  /* Loading panel */
+  .loading-panel {
+    border: 4px solid var(--comic-black);
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    position: relative;
+  }
+
+  /* Radial burst effect for action panels */
+  .radial-burst {
+    background: radial-gradient(
+      ellipse at center,
+      #fff9e0 0%,
+      #ffd84a 30%,
+      #ff8a2a 55%,
+      #d33a2f 75%,
+      #1a0a00 100%
+    );
+  }
+
+  /* Scrollbar styling */
+  .comic-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+  .comic-scroll::-webkit-scrollbar-track {
+    background: #1a1a1d;
+  }
+  .comic-scroll::-webkit-scrollbar-thumb {
+    background: #444;
+    border: 1px solid #111;
+  }
+  .comic-scroll::-webkit-scrollbar-thumb:hover {
+    background: #f2c230;
+  }
+
+  /* Panel grid variants */
+  .panel-grid-row {
+    display: grid;
+    gap: 8px;
+  }
+  .panel-row-2 {
+    grid-template-columns: 3fr 2fr;
+  }
+  .panel-row-3 {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  .panel-row-alt {
+    grid-template-columns: 1fr 2fr;
+  }
+  .panel-row-3b {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+}
